@@ -1,0 +1,31 @@
+<!-- https://getbootstrap.com/docs/5.0/getting-started/introduction/ -->
+{% extends "label_music_manager/base.html" %}
+{%load i18n %}
+{%block content%}
+
+<body>
+	<!-- https://docs.djangoproject.com/en/5.1/topics/auth/default/#permissions -->
+	<!-- https://stackoverflow.com/questions/4320679/django-display-choice-value -->
+	{% if perms.label_music_manager.editor %}
+	<h5 class="text-start"> <a href="{% url 'new_album' %}" class="btn btn-primary" role="button">Add New Album</a>
+	</h5>
+	{% endif%}
+	</br> </br>
+
+	<table class="table">
+
+		{% for i in albums %}
+		<tr class="table" onclick="window.location.href='/albums/{{i.id}}'">
+			<td style="width:20%"><img src="{{ i.cover_image.url }}" width="100%" height="100%"
+					alt="{{ i.cover_image }}"></td>
+			<td style="width:80%">
+				<h4>{{i.title}}</h4> </br> {{i.artist}} </br> </br> {{ i.description|truncatewords:100 }} </br>
+				£{{i.price}} {{i.get_format_display}}
+			</td>
+		</tr>
+		{% endfor %}
+
+	</table>
+
+</body>
+{%endblock content%}

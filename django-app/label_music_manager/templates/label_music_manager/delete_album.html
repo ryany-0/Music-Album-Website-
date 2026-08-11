@@ -1,0 +1,14 @@
+{% extends "label_music_manager/base.html" %}
+{% block content %}
+{%load i18n %}
+<form method="POST">
+	{% csrf_token %}
+
+	<body>
+		<h4> Do you really want to delete the album? </h4>
+		</br>
+		<input type="submit" class="text-start btn btn-danger" value="Confirm" < />
+		<class="text-start"> <a href="{% url 'home' %} " class="btn btn-primary">Cancel</a>
+
+	</body>
+	{% endblock content %}

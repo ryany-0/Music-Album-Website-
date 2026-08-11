@@ -1,0 +1,46 @@
+{% extends "label_music_manager/base.html" %}
+{%block content%}
+{%load i18n %}
+
+<body>
+	<div>
+		{% for i in albums%}
+		{% if perms.label_music_manager.editor or i.artist == display_name %}
+		<h5 class="text-start"> <a href="{% url 'edit_album' i.id %} " class="btn btn-primary" role="button">Edit</a>
+			{% if perms.label_music_manager.editor %}
+			<a href="{% url 'delete_album' i.id %}" class="btn btn-danger" role="button">Delete</a>
+		</h5>
+		{%endif%}
+		{%endif%}
+	</div>
+	{% endfor %}
+	<table class="table">
+		{% for i in albums %}
+		<tr class="table onclick=" window.location.href='/albums/{{i.id}}'">
+		  <td style=" width:20%"><img src="{{ i.cover_image.url }}" width="100%" height="100%" alt="{{ i.cover_image }}">
+			</td>
+			<td style="width:80%">
+				<h4>{{i.title}}</h4> </br> {{i.artist}} </br> </br> {{ i.description|truncatewords:100 }} </br>
+				£{{i.price}} ({{i.get_format_display}})
+			</td>
+		</tr>
+		<!-- https://docs.djangoproject.com/en/5.1/ref/models/instances/#django.db.models.Model.get_FOO_display for get_format_display-->
+		{% endfor %}
+
+	</table>
+	<table class="table">
+		<th>Tracklist</th>
+			<tr>
+				<td>
+					<ol>
+						{% for i in songs %}
+							<li> {{i.song}} - {{i.song.length}}s </li>
+						{% endfor %}
+					</ol>
+				</td>
+			</tr>
+	</table>
+	
+</body>
+
+{% endblock content %}
